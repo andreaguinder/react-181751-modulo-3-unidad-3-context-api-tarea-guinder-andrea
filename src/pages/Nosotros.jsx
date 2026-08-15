@@ -2,28 +2,59 @@ import styles from '../styles/Pages.module.scss';
 import { FaInstagram, FaFacebook } from 'react-icons/fa';
 
 const Nosotros = () => {
+  return (
+    <div className={styles.containerGeneral}>
+      <h1>Nosotros</h1>
 
-    return (
-        <>
+      <div className={styles.containerNosotros}>
 
-            <div className={styles.containerGeneral}>
-                <h1>Nosotros</h1>
-                <div className={styles.containerNosotros}>
-                    <div><p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Id ipsam deleniti quidem nam perferendis necessitatibus at labore animi dolore? Molestias fuga quis dolor. Eos voluptatem cum, excepturi necessitatibus deleniti modi.
-                        Temporibus distinctio voluptates animi praesentium suscipit tempore quidem, dolore perferendis quas, corporis hic fuga nam eius commodi error cumque libero doloremque. Ipsa minima asperiores ipsum maxime accusamus iure recusandae officiis!
-                        Consequuntur, cumque modi? Repellendus voluptatem minus earum repudiandae delectus ad, itaque quo eum sed! Minima, tempora facilis. Voluptatem consequatur facere aut nobis quae molestias culpa dolor animi suscipit. Unde, laudantium.
-                        Tempora nostrum sit, hic a sequi facere laudantium repellendus dolore? A consequatur ab deserunt voluptatum debitis repudiandae, nesciunt neque voluptatem saepe natus eaque magni corrupti, provident enim molestiae voluptate praesentium?
-                        Quod enim, dolorem harum minus nulla vero non omnis rerum placeat et officia, id inventore modi in? Velit consequatur, dolorem, eos quidem debitis earum quasi nam eveniet soluta commodi ratione.</p></div>
-                    <div className={styles.containerRedes}>
-                        <div>Facebook <FaFacebook size={24} /></div>
-                        <div>Instagram <FaInstagram size={24} /></div>
-                    </div>
-                </div>
+        <section className={styles.sectionBlock}>
+          <div className={styles.textContent}>
+            <h2>Nuestra Historia</h2>
+            <p>
+              Nacimos con la pasión de ofrecer prendas únicas que resalten la autenticidad 
+              y el estilo de cada mujer. Creemos que la moda es una forma de expresión personal, 
+              por eso seleccionamos cuidadosamente cada diseño, combinando elegancia, comodidad 
+              y las últimas tendencias.
+            </p>
+          </div>
+          <div className={styles.imageContent}>
+            <img 
+              src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800" 
+              alt="Tienda de ropa femenina y moda" 
+            />
+          </div>
+        </section>
 
-            </div>
 
-        </>
-    );
-}
+        <section className={`${styles.sectionBlock} ${styles.reverseBlock}`}>
+          <div className={styles.textContent}>
+            <h2>Nuestra Filosofía</h2>
+            <p>
+              Nos enfocamos en la calidad de nuestras telas, en la confección responsable y en crear 
+              colecciones versátiles que te acompañen tanto en tu día a día como en momentos especiales. 
+              Queremos que cada prenda que elijas sea tu favorita.
+            </p>
+          </div>
+          <div className={styles.imageContent}>
+            <img 
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800" 
+              alt="Colección de prendas femeninas" 
+            />
+          </div>
+        </section>
+
+        <div className={styles.containerRedes}>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+            Facebook <FaFacebook size={24} />
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            Instagram <FaInstagram size={24} />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default Nosotros;

@@ -1,30 +1,44 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useMemo } from 'react';
 
-const AuthContext = createContext();
+// Se inicializa en undefined para validar el consumo correcto
+const AuthContext = createContext(undefined);
 
 export function AuthProvider({ children }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [user, setUser] = useState(null); 
 
-  const login = () => {
+const login = (userData = null) => {
     setIsLoggedIn(true);
-    setIsLoginOpen(false);
+    setUser(userData);
   };
 
   const logout = () => {
     setIsLoggedIn(false);
+    setUser(null);
   };
 
-  const openLogin = () => setIsLoginOpen(true);
-  const closeLogin = () => setIsLoginOpen(false);
+  // Optimización de performance
+  const value = useMemo(() => ({
+    isLoggedIn,
+    user,
+    login,
+    logout
+  }), [isLoggedIn, user]);
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, isLoginOpen, login, logout, openLogin, closeLogin }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );
 }
 
+// Custom Hook con validación para la prueba funcional sin Provider
 export function useAuth() {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+  
+  if (context === undefined) {
+    throw new Error('useAuth debe ser utilizado dentro de un AuthProvider');
+  }
+  
+  return context;
 }

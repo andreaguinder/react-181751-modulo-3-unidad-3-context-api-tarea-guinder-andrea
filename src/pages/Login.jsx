@@ -3,7 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import styles from '../styles/Pages.module.scss';
 
-function LoginPage() {
+function Login() {
+    const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login } = useAuth(); 
@@ -13,9 +14,9 @@ function LoginPage() {
 
   const from = location.state?.from?.pathname || '/';
 
-  const handleSubmit = (e) => {
+const handleSubmit = (e) => {
     e.preventDefault();
-    login(); 
+    login({ nombre }); 
     navigate(from, { replace: true }); 
   };
 
@@ -23,6 +24,20 @@ function LoginPage() {
     <div className={styles.modalContainer}>
       <h2>Iniciar Sesión</h2>
       <form onSubmit={handleSubmit} className={styles.form}>
+
+                        <div className={styles.inputGroup}>
+                  <label htmlFor="email">Nombre</label>
+                  <input 
+                    type="text" 
+                    id="nombre" 
+                    value={nombre} 
+                    onChange={(e) => setNombre(e.target.value)} 
+                    required 
+                    placeholder="Ej.: Juan Perez"
+                  />
+                </div>
+
+
                 <div className={styles.inputGroup}>
                   <label htmlFor="email">Email</label>
                   <input 
@@ -55,4 +70,4 @@ function LoginPage() {
   );
 }
 
-export default LoginPage;
+export default Login;

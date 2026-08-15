@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext'; 
 import styles from './ProductDetail.module.scss';
@@ -7,10 +7,10 @@ import SuccessModal from '../SuccessModal/SuccessModal';
 
 function ProductDetail({ image, title, category, description, price }) {
   const navigate = useNavigate();
+  const location = useLocation();
 
 
-  const { isLoggedIn, openLogin } = useAuth();
-
+  const { isLoggedIn } = useAuth();
 
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
 
@@ -19,13 +19,11 @@ function ProductDetail({ image, title, category, description, price }) {
   };
 
   const handleAgregarAlCarrito = () => {
-if (isLoggedIn) {
-
-    setIsSuccessOpen(true);
-  } else {
-
-    navigate('/checkout');
-  }
+    if (isLoggedIn) {
+      setIsSuccessOpen(true);
+    } else {
+      navigate('/login', { state: { from: location } });
+    }
   };
 
   return (
@@ -50,7 +48,6 @@ if (isLoggedIn) {
           </div>
         </div>
       </div>
-
 
       <SuccessModal 
         isOpen={isSuccessOpen} 

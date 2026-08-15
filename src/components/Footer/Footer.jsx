@@ -6,7 +6,10 @@ const Footer = () => {
         <>
 
             <div className={styles.containerFooter}>
-                <p>Desarrollado por
+                <p className={styles.disclaimer}>
+  Este sitio web es un proyecto académico realizado únicamente con fines educativos. Toda la información es completamente ficticia.
+</p>
+                <p>Diseño y desarrollado por
                     <a
                     href="https://andreaguinder.com/"
                     target="_blank"
